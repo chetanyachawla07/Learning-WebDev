@@ -1,11 +1,32 @@
-const myImage = document.querySelector("img");
+  const myImage = document.querySelector("img");
 
-myImage.addEventListener("click", () => {
-  const mySrc = myImage.getAttribute("src");
-  if (mySrc === "images/download.jpg") {
-    myImage.setAttribute("src", "images/download2.svg");
+  myImage.addEventListener("click", () => {
+    const mySrc = myImage.getAttribute("src");
+      if (mySrc === "images/download.jpg") {
+      myImage.setAttribute("src", "images/download2.svg");
+    }
+    else {
+      myImage.setAttribute("src", "images/download.jpg");
+    }
+  });
+
+  let myButton = document.querySelector("button");
+  let myHeading = document.querySelector("h1");
+
+  function setUserName() {
+    const myName = prompt("Please enter your name");
+    localStorage.setItem("name",myName);
+    myHeading.textContent = `Mozzila is cool, ${myName}` ;
+  }
+
+  if (!localStorage.getItem("name")) {
+    setUserName();
   }
   else {
-    myImage.setAttribute("src", "images/download.jpg");
+    const storedName = localStorage.getItem("name");
+    myHeading.textContent = `Mozilla is cool , ${storedName}`;
   }
-});
+
+  myButton.addEventListener("click", () => {
+    setUserName();
+  });
